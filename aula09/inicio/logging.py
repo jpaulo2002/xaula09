@@ -1,5 +1,3 @@
-
-
 # Registro: os erros do Django vão para a saída padrão, com DEBUG ligado ou não
 
 LOGGING = {
