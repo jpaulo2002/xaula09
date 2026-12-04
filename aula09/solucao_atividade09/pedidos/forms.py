@@ -1,6 +1,7 @@
 from django import forms
+from .integracoes import municipios_do_para
 
-from .models import Pedido
+from .models import Pedido, PontoRetirada
 from .servicos import validar_quantidade
 
 
@@ -31,3 +32,27 @@ class FechamentoForm(forms.ModelForm):
     class Meta:
         model = Pedido
         fields = ["comprador", "telefone", "ponto_retirada"]
+
+
+class PontoRetiradaForm(forms.ModelForm):
+    class Meta:
+        model = PontoRetirada
+        fields = ["nome", "municipio", "endereco", "horario"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        nomes = municipios_do_para()
+        self.lista_indisponivel = nomes is None
+
+        if self.lista_indisponivel:
+            self.fields["municipio"] = forms.CharField(
+                label="Município",
+                max_length=60,
+            )
+        else:
+            opcoes = [("", "(escolha o município)")]
+            opcoes += [(nome, nome) for nome in nomes]
+            self.fields["municipio"] = forms.ChoiceField(
+                label="Município",
+                choices=opcoes,
+            )

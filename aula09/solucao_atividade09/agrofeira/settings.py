@@ -158,3 +158,8 @@ MESSAGE_STORAGE = "django.contrib.messages.storage.session.SessionStorage"
 LOGIN_URL = "contas:entrar"
 LOGIN_REDIRECT_URL = "catalogo:home"
 LOGOUT_REDIRECT_URL = "catalogo:home"
+
+
+# Chave de desenvolvimento: permite executar o projeto e os testes.
+# Em produção, configure SECRET_KEY por variável de ambiente.
+SECRET_KEY = os.environ.get("SECRET_KEY") or "django-insecure-agrofeira-desenvolvimento-2026"

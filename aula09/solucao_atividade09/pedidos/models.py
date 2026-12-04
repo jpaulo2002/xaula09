@@ -7,6 +7,7 @@ from catalogo.models import Produto, Produtor
 
 class PontoRetirada(models.Model):
     nome = models.CharField(max_length=80)
+    municipio = models.CharField("município", max_length=60, blank=True)
     endereco = models.CharField("endereço", max_length=200)
     horario = models.CharField("horário", max_length=80)
     produtores = models.ManyToManyField(

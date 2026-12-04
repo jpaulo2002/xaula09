@@ -7,6 +7,7 @@ from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from pedidos.carrinho import subtotal_centavos
 from pedidos.models import Pedido
+from pedidos.forms import PontoRetiradaForm
 
 from .forms import ProdutoForm
 from .models import Produto
@@ -109,3 +110,26 @@ class PedidoDoProdutor(ProdutorLogado, DetailView):
         contexto["itens"] = itens
         contexto["total_centavos"] = sum(i["subtotal"] for i in itens)
         return contexto
+
+
+class PontosDoProdutor(ProdutorLogado, ListView):
+    template_name = "catalogo/painel/pontos.html"
+    context_object_name = "pontos"
+
+    def get_queryset(self):
+        return self.request.user.produtor.pontos_retirada.all()
+
+
+class PontoNovo(ProdutorLogado, CreateView):
+    form_class = PontoRetiradaForm
+    template_name = "catalogo/painel/ponto_form.html"
+    success_url = reverse_lazy("catalogo:painel_pontos")
+
+    def form_valid(self, form):
+        resposta = super().form_valid(form)
+        self.object.produtores.add(self.request.user.produtor)
+        messages.success(
+            self.request,
+            f"O ponto “{self.object.nome}” foi cadastrado.",
+        )
+        return resposta

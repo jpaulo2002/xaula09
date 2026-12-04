@@ -12,6 +12,7 @@
 
   <p class="acoes">
     <a class="botao" href="{% url 'catalogo:painel_produto_novo' %}">Cadastrar produto</a>
+    <a href="{% url 'catalogo:painel_pontos' %}">Pontos de retirada</a>
     {% url 'catalogo:painel_pedidos' as url_pedidos %}
     {% if url_pedidos %}<a href="{{ url_pedidos }}">Ver os pedidos</a>{% endif %}
   </p>
