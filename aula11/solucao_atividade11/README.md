@@ -1,52 +1,58 @@
-# ✅ Solução da Atividade 8 — "O painel que só o dono abre"
+# AgroFeira — Atividade 11: API do catálogo
 
-> **Esta pasta é a SOLUÇÃO da Atividade 8**, publicada pelo professor **depois do prazo** dela. Serve para duas coisas: conferir o que você fez, e dar um ponto de partida para a **Apostila 9** a quem não terminou a Apostila 8 ou a Atividade 8.
->
-> Copiar esta solução agora **não vale nota** na Atividade 8 — o prazo dela já passou. Vale para você seguir o semestre sem ficar para trás.
+Projeto Django da API REST da AgroFeira Paragominas.
 
-## O que tem aqui
+## Recursos publicados
 
-O projeto inteiro, do jeito que ele fica ao fim da Apostila 8 **mais** a Atividade 8:
+- `GET /api/produtos/` e `GET /api/produtos/<slug>/`: catálogo com busca, ordenação, categoria e mês.
+- `POST /api/pedidos/` e `GET /api/pedidos/<codigo>/`: criação e consulta de pedido por código.
+- `GET /api/produtores/` e `GET /api/produtores/<slug>/`: lista e detalhe de produtores, com produtos aninhados.
+- `GET /api/pontos-retirada/` e `GET /api/pontos-retirada/<id>/`: pontos, produtores associados e filtro `?produtor=<slug>`.
+- `GET /api/schema/`: schema OpenAPI.
+- `GET /api/docs/`: documentação Swagger.
 
-| Arquivo | O que é |
-|---|---|
-| `contas/` | o cadastro, a entrada e a saída (Seção 5 da Apostila 8) |
-| `catalogo/models.py`, `catalogo/migrations/0006_produtor_usuario.py` | o campo `Produtor.usuario` |
-| `catalogo/management/commands/criar_usuarios_produtores.py` | o comando que cria as oito contas de produtor (só roda com `DEBUG` ligado) |
-| `catalogo/forms.py`, `catalogo/views_painel.py` | o formulário de produto e o painel: produtos (apostila) e pedidos (Parte A da atividade) |
-| `catalogo/tests.py` | os testes de autorização da apostila e os das Partes B e C |
-| `templates/403.html`, `catalogo/templates/catalogo/painel/` | as páginas do painel |
-| `agrofeira/settings.py`, `pedidos/`, `static/`, `servidor20/` | o que já vinha das aulas anteriores |
+As rotas de produtos, produtores e pontos são somente leitura. A rota de pedidos aceita criação e consulta individual, sem endpoint de listagem.
 
-Fica de fora, porque não é código: a tabela de sabotagens (Parte D) e o parágrafo (Parte E). A pasta `padroes/` da Seção 9 da Apostila 8 também não vem aqui: são exemplos soltos de Python, que não fazem parte do projeto.
+## Instalação e verificação local
 
-## Como usar esta solução para começar a Apostila 9
-
-Só faça isto se o **seu** projeto não chegou ao fim da Apostila 8 e da Atividade 8 funcionando. Se chegou, siga direto para a Apostila 9.
-
-1. Abra o codespace do seu repositório `agrofeira-servidor-<seu-usuário>`.
-2. No terminal, na **raiz** do seu repositório (o comando `pwd` mostra `/workspaces/agrofeira-servidor-<seu-usuário>`), rode este comando — é uma linha só:
+Na pasta `aula11/solucao_atividade11`:
 
 ```bash
-curl -fsSL https://github.com/fab-araujo/2026.2-DWM-BSI-PGM/archive/refs/heads/main.tar.gz | tar xz --strip-components=3 --exclude=README.md 2026.2-DWM-BSI-PGM-main/aula08/solucao_atividade08
-```
-
-   Ele extrai **só o conteúdo desta pasta** na raiz do seu repositório. Arquivos com os mesmos nomes que você já tinha são **substituídos**; arquivos seus com outros nomes ficam.
-
-3. Instale o que o projeto pede e recrie o banco a partir do que veio, um comando de cada vez:
-
-```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-rm -f db.sqlite3
 python manage.py migrate
-python manage.py loaddata catalogo pedidos
-python manage.py criar_usuarios_produtores
-python manage.py createsuperuser
+python manage.py check
+python manage.py spectacular --validate --file /tmp/schema.yml
+python manage.py makemigrations --check --dry-run
+python manage.py test
 ```
 
-4. Confira: rode `python manage.py test` (tem que terminar em `OK`), suba o servidor (`python manage.py runserver 0.0.0.0:8000`) e abra `/produtos/`, `/entrar/` (com `tonico` e a senha da Apostila 8) e `/admin/`.
-5. Salve no seu repositório pelo painel **Controle do Código-Fonte** (mensagem, **Confirmação**, **Sincronizar alterações**) e comece a Apostila 9 pela Seção 1.
+O banco de testes é criado e descartado pelo Django. Não é necessário carregar dados reais para executar a suíte.
 
----
+## Dados de demonstração
 
-*Os nomes de produtores, sítios e compradores usados nos dados são fictícios; a geografia é real.*
+Há fixtures em `catalogo/fixtures/catalogo.json` e `pedidos/fixtures/pedidos.json`. Para povoar uma instalação de demonstração, carregue primeiro o catálogo e depois os pontos de retirada:
+
+```bash
+python manage.py loaddata catalogo
+python manage.py loaddata pedidos --exclude pedidos.pedido --exclude pedidos.itempedido
+```
+
+A segunda operação exclui pedidos e itens de pedido da fixture. Não use a fixture completa de pedidos em uma instalação pública sem revisar seu conteúdo.
+
+## Publicação
+
+O domínio de demonstração utilizado na atividade é:
+
+https://joaodocexx.pythonanywhere.com
+
+Documentação pública:
+
+https://joaodocexx.pythonanywhere.com/api/docs/
+
+Configure `SECRET_KEY`, `ALLOWED_HOSTS` e `CSRF_TRUSTED_ORIGINS` por variáveis de ambiente no servidor. Não versione o arquivo `.env`.
+
+## Integração contínua
+
+O workflow `.github/workflows/testes-django.yml` executa `check`, valida o schema OpenAPI, verifica migrações e roda a suíte completa em pushes e pull requests para `main`.
