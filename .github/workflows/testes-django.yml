@@ -1,0 +1,56 @@
+name: Testes Django
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: aula11/solucao_atividade11/requirements.txt
+
+      - name: Instalar dependências
+        working-directory: aula11/solucao_atividade11
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verificar configuração Django
+        working-directory: aula11/solucao_atividade11
+        env:
+          SECRET_KEY: ci-only-secret-key
+          DEBUG: "False"
+        run: python manage.py check
+
+      - name: Validar schema OpenAPI
+        working-directory: aula11/solucao_atividade11
+        env:
+          SECRET_KEY: ci-only-secret-key
+          DEBUG: "False"
+        run: python manage.py spectacular --validate --file /tmp/schema.yml
+
+      - name: Verificar migrações
+        working-directory: aula11/solucao_atividade11
+        env:
+          SECRET_KEY: ci-only-secret-key
+          DEBUG: "False"
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Executar suíte completa
+        working-directory: aula11/solucao_atividade11
+        env:
+          SECRET_KEY: ci-only-secret-key
+          DEBUG: "False"
+        run: python manage.py test
