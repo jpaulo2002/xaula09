@@ -2,6 +2,9 @@ from django.utils import timezone
 
 from rest_framework import filters, mixins, viewsets
 from rest_framework.exceptions import ValidationError
+from drf_spectacular.utils import (
+    OpenApiParameter, OpenApiTypes, extend_schema, extend_schema_view,
+)
 
 from catalogo.models import Produto, Produtor
 from pedidos.models import Pedido, PontoRetirada
@@ -10,6 +13,20 @@ from django.db.models import Prefetch
 from . import serializers
 
 
+@extend_schema_view(
+    list=extend_schema(
+        parameters=[
+            OpenApiParameter(
+                "categoria", OpenApiTypes.STR, OpenApiParameter.QUERY,
+                description="Slug da categoria para filtrar os produtos.",
+            ),
+            OpenApiParameter(
+                "mes", OpenApiTypes.INT, OpenApiParameter.QUERY,
+                description="Mês de 1 a 12 para filtrar pela disponibilidade da safra.",
+            ),
+        ]
+    )
+)
 class ProdutoViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = serializers.ProdutoSerializer
     lookup_field = "slug"
@@ -98,6 +115,16 @@ class ProdutorViewSet(viewsets.ReadOnlyModelViewSet):
         return serializers.ProdutorListaSerializer
 
 
+@extend_schema_view(
+    list=extend_schema(
+        parameters=[
+            OpenApiParameter(
+                "produtor", OpenApiTypes.STR, OpenApiParameter.QUERY,
+                description="Slug do produtor; retorna somente pontos associados a ele.",
+            ),
+        ]
+    )
+)
 class PontoRetiradaViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = serializers.PontoRetiradaSerializer
     queryset = PontoRetirada.objects.all()
