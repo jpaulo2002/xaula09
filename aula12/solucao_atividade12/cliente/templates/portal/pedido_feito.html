@@ -1,0 +1,12 @@
+{% extends "portal/base.html" %}
+{% block titulo %}Pedido recebido | AgroFeira{% endblock %}
+{% block conteudo %}
+<section class="confirmacao">
+    <h1>Pedido enviado com sucesso!</h1>
+    <p>Seu pedido foi recebido pela AgroFeira.</p>
+    <p><strong>Código do pedido:</strong></p>
+    <p class="codigo">{{ pedido.codigo }}</p>
+    <p><strong>Situação:</strong> {{ pedido.situacao }}</p>
+    <a class="botao" href="/">Voltar ao catálogo</a>
+</section>
+{% endblock %}

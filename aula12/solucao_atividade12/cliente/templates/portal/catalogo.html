@@ -1,0 +1,31 @@
+{% extends "portal/base.html" %}
+{% load formato %}
+{% block titulo %}Catálogo | AgroFeira{% endblock %}
+{% block conteudo %}
+<section class="destaque">
+    <p class="sobretitulo">FEIRA DIRETO DO PRODUTOR</p>
+    <h1>Produtos fresquinhos da nossa região</h1>
+    <p>Conheça os produtos disponíveis e faça seu pedido.</p>
+    <a class="botao" href="/pedido/">Fazer meu pedido</a>
+</section>
+<h2>Catálogo de produtos</h2>
+{% if indisponivel %}
+    <p class="aviso">Não foi possível carregar o catálogo. Verifique se a API está funcionando.</p>
+{% elif not produtos %}
+    <p>Nenhum produto encontrado no momento.</p>
+{% else %}
+<div class="grade">
+{% for produto in produtos %}
+    <article class="produto">
+        <span class="categoria">{{ produto.categoria|default:"Produto da feira" }}</span>
+        <h3>{{ produto.nome }}</h3>
+        {% if produto.variedade %}<p>{{ produto.variedade }}</p>{% endif %}
+        <p>Produtor: {{ produto.produtor.nome }}</p>
+        <p>Estoque: {{ produto.estoque }} {{ produto.unidade.sigla }}</p>
+        <strong class="preco">{{ produto.preco_centavos|reais }} / {{ produto.unidade.sigla }}</strong>
+        {% if produto.disponivel_agora %}<p class="disponivel">Disponível na safra</p>{% endif %}
+    </article>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}
