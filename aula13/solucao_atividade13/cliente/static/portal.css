@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #26352c; background: #f6f8f5; }
+header { background: #245c3b; color: white; }
+.topo { max-width: 1050px; margin: auto; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; }
+.marca { color: white; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+nav { display: flex; gap: 20px; }
+nav a { color: white; text-decoration: none; }
+main { max-width: 1050px; margin: 35px auto; padding: 0 22px; min-height: 70vh; }
+.destaque { background: #e5f0e5; border-radius: 14px; padding: 35px; margin-bottom: 35px; }
+.sobretitulo, .categoria { color: #39764e; font-size: .8rem; font-weight: bold; }
+h1 { font-size: 2rem; }
+.botao, button { display: inline-block; background: #287344; color: white; border: 0; border-radius: 7px; padding: 12px 18px; text-decoration: none; cursor: pointer; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.produto { background: white; border: 1px solid #e0e7e0; border-radius: 10px; padding: 20px; }
+.preco { color: #245c3b; display: block; margin-top: 14px; }
+.disponivel { color: #287344; }
+.formulario { max-width: 600px; background: white; padding: 24px; border-radius: 10px; display: grid; gap: 10px; }
+input, select { width: 100%; padding: 11px; border: 1px solid #cbd5cb; border-radius: 6px; margin-bottom: 10px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.aviso { background: #fff0dc; padding: 14px; border-radius: 7px; }
+.confirmacao { background: white; padding: 30px; border-radius: 12px; }
+.codigo { overflow-wrap: anywhere; font-weight: bold; }
+footer { text-align: center; padding: 25px; color: #617067; }

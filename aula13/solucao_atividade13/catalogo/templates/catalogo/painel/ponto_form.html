@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block titulo %}Cadastrar ponto de retirada - AgroFeira{% endblock %}
+
+{% block conteudo %}
+  <h2>Cadastrar ponto de retirada</h2>
+  <p>Informe o CEP para preencher automaticamente o endereço e o município. Se a consulta não estiver disponível, você poderá preencher manualmente.</p>
+
+  {% if form.lista_indisponivel %}
+    <p class="aviso">
+      A lista de municípios do IBGE está indisponível no momento.
+      Você pode informar o município manualmente.
+    </p>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    {% for campo in form %}
+      <p>
+        {{ campo.label_tag }}
+        {{ campo }}
+        {{ campo.errors }}
+        {% if campo.help_text %}
+          <small>{{ campo.help_text }}</small>
+        {% endif %}
+      </p>
+    {% endfor %}
+
+    <button class="botao" type="submit">Salvar ponto</button>
+    <a href="{% url 'catalogo:painel_pontos' %}">Cancelar</a>
+  </form>
+{% endblock %}

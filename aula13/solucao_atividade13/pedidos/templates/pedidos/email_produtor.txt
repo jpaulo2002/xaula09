@@ -1,0 +1,12 @@
+{% load moeda %}Olá, {{ produtor.nome }}!
+
+Você tem produtos em um novo pedido da AgroFeira.
+
+Pedido: {{ pedido.codigo }}
+
+Seus itens:
+{% for item in itens %}- {{ item.nome_produto }} — {{ item.quantidade|floatformat:"-3" }} {{ item.nome_unidade }} — {{ item.preco_unitario_centavos|reais }} por unidade
+{% endfor %}
+Ponto de retirada: {{ pedido.ponto_retirada.nome }}.
+
+AgroFeira Paragominas
